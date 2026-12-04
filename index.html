@@ -1,0 +1,1526 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sponsors AmtS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Stardos+Stencil:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#14171b;
+    --bg-grid: rgba(255,255,255,0.025);
+    --panel:#1b1f24;
+    --panel-2:#232830;
+    --panel-3:#2a3038;
+    --border:#343b44;
+    --border-soft:#2a3038;
+    --amber:#f2a20c;
+    --amber-soft:rgba(242,162,12,0.14);
+    --amber-dim:#8a6a1f;
+    --text:#eeeae2;
+    --muted:#8b93a0;
+    --muted-2:#5f6772;
+    --green:#4f9d6e;
+    --green-soft:rgba(79,157,110,0.14);
+    --red:#c0564a;
+    --red-soft:rgba(192,86,74,0.14);
+    --blue:#5b8fc7;
+    --blue-soft:rgba(91,143,199,0.14);
+    --violet:#9b7fd4;
+    --violet-soft:rgba(155,127,212,0.14);
+    --radius:3px;
+
+    --olive:#707a45;
+    --olive-dk:#565f34;
+    --rust:#b5622f;
+    --rust-dk:#8f4b23;
+    --kraft:#d8cba7;
+    --kraft-dk:#c4b389;
+    --kraft-line:#a5926450;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;}
+  html,body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    min-height:100vh;
+  }
+  body{
+    background-image:
+      linear-gradient(var(--bg-grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--bg-grid) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+  ::selection{background:var(--amber-soft); color:var(--amber);}
+  ::-webkit-scrollbar{height:10px; width:10px;}
+  ::-webkit-scrollbar-track{background:var(--bg);}
+  ::-webkit-scrollbar-thumb{background:var(--border); border-radius:10px;}
+  ::-webkit-scrollbar-thumb:hover{background:var(--muted-2);}
+
+  /* ---------- HEADER ---------- */
+  header.topbar{
+    border-bottom:1px solid var(--border);
+    background:linear-gradient(180deg, #17191d 0%, #14171b 100%);
+    position:sticky; top:0; z-index:40;
+  }
+  .topbar-inner{
+    max-width:1600px; margin:0 auto; padding:16px 24px;
+    display:flex; align-items:center; gap:18px; flex-wrap:wrap;
+  }
+  .brand-logo{
+    height:40px; width:auto; flex:none;
+    filter: drop-shadow(0 1px 2px rgba(0,0,0,0.4));
+  }
+  .brandblock{display:flex; flex-direction:column; gap:2px;}
+  h1.brand.brand-title{
+    font-family:'Stardos Stencil', cursive; font-size:26px; font-weight:700; color:var(--text);
+    letter-spacing:1px; text-transform:none;
+  }
+  h1.brand.brand-title span{color:var(--amber);}
+  .card-rep-row{display:flex; gap:6px; align-items:center; margin-top:9px;}
+  .card-rep-row input[type=text]{
+    flex:1; min-width:0; background:var(--panel-3); border:1px solid var(--border); color:var(--text);
+    padding:5px 8px; border-radius:2px; font-family:'Inter'; font-size:12px; outline:none;
+  }
+  .card-rep-row input[type=text]:focus{border-color:var(--amber-dim);}
+  .card-rep{font-size:11.5px; color:var(--muted); margin-top:7px;}
+  .card-rep b{color:var(--text); font-weight:600;}
+  .card-amount{font-family:'JetBrains Mono'; font-size:12px; color:var(--amber); margin-top:6px;}
+  .nope-btn{
+    font-family:'Inter'; font-size:11px; font-weight:600; cursor:pointer;
+    background:transparent; color:var(--red); border:1px solid var(--red-soft); border-radius:2px; padding:4px 8px;
+  }
+  .nope-btn:hover{background:var(--red-soft); border-color:var(--red);}
+  .sync{max-width:1600px; margin:0 auto; padding:8px 24px 12px; font-size:12px; color:var(--muted);}
+  .sync.ok{color:var(--green);} .sync.err{color:#e8b04a;}
+  .toast{position:fixed; left:50%; bottom:22px; transform:translateX(-50%); z-index:200; max-width:calc(100% - 32px);
+    background:var(--panel-3); border:1px solid var(--border); color:var(--text); padding:10px 16px; border-radius:var(--radius);
+    font-size:13px; box-shadow:0 8px 24px rgba(0,0,0,.4); display:none;}
+  .toast.show{display:block;}
+  .danger-txt.armed{background:var(--red); color:#fff; border-radius:2px; padding:6px 10px; text-decoration:none;}
+  .ro .btn-primary, .ro .nope-btn, .ro .move-btn, .ro #importBtn, .ro #saveBtn, .ro #deleteBtn, .ro #attachAddBtn{display:none;}
+  .modal.login{max-width:380px; margin-top:12vh;}
+  .sync button{background:none; border:none; color:var(--muted); text-decoration:underline; cursor:pointer; font:inherit; margin-left:8px;}
+  input[type=url], #inviteLink{width:100%; background:var(--panel-2); border:1px solid var(--border); color:var(--text); padding:9px 10px; border-radius:var(--radius); font-family:'Inter'; font-size:16px; outline:none;}
+  input[type=password]{width:100%; background:var(--panel-2); border:1px solid var(--border); color:var(--text); padding:9px 10px; border-radius:var(--radius); font-family:'Inter'; font-size:16px; outline:none;}
+  input[type=password]:focus{border-color:var(--amber-dim);}
+  h1.brand{
+    font-family:'Oswald', sans-serif; font-weight:500; font-size:14px;
+    letter-spacing:0.6px; margin:0; color:var(--muted);
+    text-transform:uppercase;
+  }
+  .view-toggle{
+    display:flex; gap:2px; background:var(--panel-2); border:1px solid var(--border);
+    border-radius:var(--radius); padding:3px; margin-left:14px;
+  }
+  .view-btn{
+    font-family:'Inter'; font-weight:600; font-size:12.5px; text-transform:uppercase; letter-spacing:0.4px;
+    border:none; background:transparent; color:var(--muted); padding:7px 14px; border-radius:2px; cursor:pointer;
+  }
+  .view-btn.active{background:var(--amber); color:#1a1305;}
+  .topbar-actions{
+    margin-left:auto; display:flex; gap:10px; align-items:center; flex-wrap:wrap;
+  }
+  .search-box{
+    position:relative;
+  }
+  .search-box input[type=text]{
+    background:var(--panel); border:1px solid var(--border); color:var(--text);
+    padding:9px 12px 9px 32px; border-radius:var(--radius); font-family:'Inter';
+    font-size:13px; width:220px; outline:none; transition:border-color .15s;
+  }
+  .search-box input:focus{border-color:var(--amber-dim);}
+  .search-box svg{position:absolute; left:10px; top:50%; transform:translateY(-50%); opacity:0.5;}
+  .btn{
+    font-family:'Inter'; font-weight:600; font-size:13px;
+    border-radius:var(--radius); padding:9px 16px; cursor:pointer;
+    border:1px solid var(--border); background:var(--panel); color:var(--text);
+    display:inline-flex; align-items:center; gap:7px; transition:all .15s; white-space:nowrap;
+  }
+  .btn:hover{border-color:var(--muted-2); background:var(--panel-2);}
+  .btn-primary{
+    background:var(--amber); border-color:var(--amber); color:#1a1305;
+  }
+  .btn-primary:hover{background:#ffb01f; border-color:#ffb01f;}
+  .btn-ghost{background:transparent;}
+  .btn-sm{padding:6px 10px; font-size:12px;}
+  .btn svg{flex:none;}
+
+  /* ---------- STATS ---------- */
+  .stats-row{
+    max-width:1600px; margin:0 auto; padding:14px 24px 0;
+    display:flex; gap:10px; flex-wrap:wrap;
+  }
+  .stat-chip{
+    background:var(--panel); border:1px solid var(--border-soft); border-radius:var(--radius);
+    padding:8px 14px; display:flex; align-items:baseline; gap:8px;
+    font-family:'JetBrains Mono', monospace;
+  }
+  .stat-chip .n{font-size:18px; font-weight:700; color:var(--text);}
+  .stat-chip .lbl{font-size:10.5px; color:var(--muted); text-transform:uppercase; letter-spacing:0.8px;}
+  button.stat-chip{cursor:pointer; color:inherit;}
+  button.stat-chip:hover{border-color:var(--red);}
+  button.stat-chip.active{border-color:var(--red); background:var(--red-soft);}
+  button.stat-chip.active .n{color:var(--red);}
+  button.stat-chip .eye{font-size:10.5px; color:var(--muted); font-family:'Inter'; font-weight:600;}
+  .stat-chip.upcoming{border-color:var(--amber-dim); background:var(--amber-soft);}
+  .stat-chip.upcoming .n{color:var(--amber);}
+
+  /* ---------- BOARD ---------- */
+  main{
+    max-width:1600px; margin:0 auto; padding:18px 24px 60px;
+  }
+  .board{
+    display:grid;
+    grid-template-columns: repeat(var(--cols, 4), minmax(230px, 1fr));
+    gap:14px;
+    align-items:start;
+  }
+  @media (max-width: 1100px){
+    .board{grid-template-columns: 1fr; }
+  }
+  .column{
+    background:var(--panel);
+    border:1px solid var(--border-soft);
+    border-radius:var(--radius);
+    display:flex; flex-direction:column;
+    min-height:120px;
+  }
+  .column.drag-over{
+    border-color:var(--amber);
+    box-shadow: inset 0 0 0 1px var(--amber);
+  }
+  .col-head{
+    display:flex; align-items:center; gap:8px;
+    padding:12px 14px; border-bottom:1px solid var(--border-soft);
+    position:sticky; top:0;
+  }
+  .col-dot{width:8px; height:8px; border-radius:50%; flex:none;}
+  .col-title{
+    font-family:'Oswald', sans-serif; text-transform:uppercase; font-size:13px;
+    letter-spacing:0.6px; font-weight:600; flex:1;
+  }
+  .col-count{
+    font-family:'JetBrains Mono'; font-size:11px; color:var(--muted);
+    background:var(--panel-2); padding:2px 7px; border-radius:10px;
+  }
+  .col-body{
+    padding:10px; display:flex; flex-direction:column; gap:10px;
+    min-height:60px;
+  }
+  .col-empty{
+    color:var(--muted-2); font-size:12px; text-align:center; padding:18px 8px;
+    border:1px dashed var(--border-soft); border-radius:var(--radius);
+    font-family:'JetBrains Mono';
+  }
+
+  /* column accents */
+  .column[data-status="information"] .col-dot{background:var(--blue);}
+  .column[data-status="contacte"] .col-dot{background:var(--violet);}
+  .column[data-status="acompte"] .col-dot{background:#c98b2c;}
+  .column[data-status="confirme"] .col-dot{background:var(--green);}
+  .column[data-status="annule"] .col-dot{background:var(--red);}
+
+  /* ---------- CARD ---------- */
+  .card{
+    background:var(--panel-2);
+    border:1px solid var(--border-soft);
+    border-left:3px solid var(--muted-2);
+    border-radius:var(--radius);
+    padding:11px 12px 10px;
+    cursor:grab;
+    position:relative;
+    transition:transform .12s, box-shadow .12s;
+  }
+  .card:hover{box-shadow:0 4px 14px rgba(0,0,0,0.35); transform:translateY(-1px);}
+  .card.dragging{opacity:0.4;}
+  .card[data-status="information"]{border-left-color:var(--blue);}
+  .card[data-status="contacte"]{border-left-color:var(--violet);}
+  .card[data-status="acompte"]{border-left-color:#c98b2c;}
+  .card[data-status="confirme"]{border-left-color:var(--green);}
+  .card[data-status="annule"]{border-left-color:var(--red); opacity:0.7;}
+
+  .card-top{display:flex; justify-content:space-between; align-items:flex-start; gap:6px;}
+  .card-tag{
+    font-family:'JetBrains Mono'; font-size:10px; color:var(--muted-2);
+    letter-spacing:0.5px;
+  }
+  .card-name{
+    font-family:'Oswald', sans-serif; font-size:15px; font-weight:600;
+    margin:3px 0 2px; color:var(--text); line-height:1.2;
+  }
+  .card-type{
+    font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:0.4px;
+  }
+  .card-date{
+    margin-top:8px; display:flex; align-items:center; gap:6px;
+    font-family:'JetBrains Mono'; font-size:12px; color:var(--text);
+    background:var(--panel-3); padding:4px 8px; border-radius:2px; width:fit-content;
+  }
+  .card-date.soon{background:var(--amber-soft); color:var(--amber);}
+  .card-opts{display:flex; gap:5px; margin-top:8px; flex-wrap:wrap;}
+  .opt-badge{
+    font-size:10px; font-weight:600; text-transform:uppercase; letter-spacing:0.4px;
+    padding:3px 7px; border-radius:10px; border:1px solid var(--border-soft);
+    color:var(--muted);
+  }
+  .opt-badge.on{color:var(--text); border-color:var(--amber-dim); background:var(--amber-soft);}
+  .card-guests{font-family:'JetBrains Mono'; font-size:11px; color:var(--muted); margin-top:7px;}
+  .card-foot{
+    display:flex; justify-content:space-between; align-items:center;
+    margin-top:9px; padding-top:8px; border-top:1px dashed var(--border-soft);
+  }
+  .card-move{display:flex; gap:4px;}
+  .move-btn{
+    width:22px; height:22px; border-radius:2px; border:1px solid var(--border-soft);
+    background:transparent; color:var(--muted); cursor:pointer;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .move-btn:hover{border-color:var(--amber); color:var(--amber);}
+  .move-btn:disabled{opacity:0.25; cursor:not-allowed;}
+  .card-edit{
+    font-size:11px; color:var(--muted); text-decoration:none; cursor:pointer; background:none; border:none;
+    font-family:'Inter'; font-weight:600;
+  }
+  .card-edit:hover{color:var(--amber);}
+
+  /* ---------- MODAL ---------- */
+  .overlay{
+    position:fixed; inset:0; background:rgba(10,11,13,0.72);
+    display:none; align-items:flex-start; justify-content:center;
+    padding:40px 16px; overflow-y:auto; z-index:100;
+    backdrop-filter: blur(2px);
+  }
+  .overlay.open{display:flex;}
+  .modal{
+    background:var(--panel); border:1px solid var(--border);
+    width:100%; max-width:640px; border-radius:4px;
+    box-shadow:0 20px 60px rgba(0,0,0,0.5);
+  }
+  .modal-head{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 22px; border-bottom:1px solid var(--border-soft);
+  }
+  .modal-head h2{
+    font-family:'Oswald'; text-transform:uppercase; font-size:16px; letter-spacing:0.5px; margin:0;
+  }
+  .modal-close{
+    background:none; border:none; color:var(--muted); cursor:pointer; font-size:20px; line-height:1;
+    padding:4px;
+  }
+  .modal-close:hover{color:var(--text);}
+  .modal-body{padding:20px 22px; display:flex; flex-direction:column; gap:14px;}
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+  @media (max-width:560px){.grid2{grid-template-columns:1fr;}}
+  label{
+    font-size:11px; text-transform:uppercase; letter-spacing:0.6px; color:var(--muted);
+    font-weight:600; margin-bottom:6px; display:block;
+  }
+  input[type=text], input[type=email], input[type=tel], input[type=date], input[type=number], select, textarea{
+    width:100%; background:var(--panel-2); border:1px solid var(--border); color:var(--text);
+    padding:9px 10px; border-radius:var(--radius); font-family:'Inter'; font-size:13.5px; outline:none;
+  }
+  input:focus, select:focus, textarea:focus{border-color:var(--amber-dim);}
+  textarea{resize:vertical; min-height:70px; font-family:'Inter';}
+  .field{display:flex; flex-direction:column;}
+  .opts-block{
+    border:1px solid var(--border-soft); border-radius:var(--radius); padding:12px;
+    display:flex; flex-direction:column; gap:10px; background:var(--panel-2);
+  }
+  .opt-row{display:flex; align-items:center; gap:10px;}
+  .opt-row input[type=checkbox]{
+    width:17px; height:17px; accent-color:var(--amber); cursor:pointer;
+  }
+  .opt-row label{margin:0; text-transform:none; font-size:13.5px; color:var(--text); font-weight:500; letter-spacing:0;}
+  .opt-row input[type=text]{flex:1;}
+  .status-select{display:flex; gap:6px; flex-wrap:wrap;}
+  .status-pill{
+    padding:7px 12px; border-radius:20px; border:1px solid var(--border); font-size:12px;
+    cursor:pointer; color:var(--muted); font-weight:600; background:var(--panel-2);
+  }
+  .status-pill.active[data-s="information"]{background:var(--blue-soft); border-color:var(--blue); color:var(--blue);}
+  .status-pill.active[data-s="contacte"]{background:var(--violet-soft); border-color:var(--violet); color:var(--violet);}
+  .status-pill.active[data-s="acompte"]{background:rgba(201,139,44,0.16); border-color:#c98b2c; color:#c98b2c;}
+  .status-pill.active[data-s="confirme"]{background:var(--green-soft); border-color:var(--green); color:var(--green);}
+  .status-pill.active[data-s="annule"]{background:var(--red-soft); border-color:var(--red); color:var(--red);}
+  .history-box{
+    max-height:110px; overflow-y:auto; font-family:'JetBrains Mono'; font-size:11px;
+    color:var(--muted); background:var(--panel-2); border:1px solid var(--border-soft);
+    border-radius:var(--radius); padding:9px 11px; display:flex; flex-direction:column; gap:4px;
+  }
+  .modal-foot{
+    padding:16px 22px; border-top:1px solid var(--border-soft);
+    display:flex; justify-content:space-between; gap:10px;
+  }
+  .danger-txt{color:var(--red); background:none; border:none; font-size:12px; cursor:pointer; font-weight:600;}
+  .danger-txt:hover{text-decoration:underline;}
+
+  .helptext{font-size:11px; color:var(--muted-2); margin-top:4px;}
+
+  .attach-block{display:flex; flex-direction:column; gap:8px;}
+  .attach-list{display:flex; flex-direction:column; gap:6px;}
+  .attach-item{
+    display:flex; align-items:center; gap:9px;
+    background:var(--panel-2); border:1px solid var(--border-soft); border-radius:var(--radius);
+    padding:8px 10px;
+  }
+  .attach-icon{
+    flex:none; width:28px; height:28px; border-radius:2px;
+    background:var(--panel-3); display:flex; align-items:center; justify-content:center;
+    color:var(--amber);
+  }
+  .attach-info{flex:1; min-width:0;}
+  .attach-name{
+    font-size:12.5px; color:var(--text); font-weight:600;
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  }
+  .attach-name a{color:inherit; text-decoration:none;}
+  .attach-name a:hover{color:var(--amber);}
+  .attach-size{font-family:'JetBrains Mono'; font-size:10.5px; color:var(--muted);}
+  .attach-remove{
+    flex:none; background:none; border:none; color:var(--muted); cursor:pointer;
+    font-size:16px; line-height:1; padding:4px;
+  }
+  .attach-remove:hover{color:var(--red);}
+  /* ---------- LOCAUX ---------- */
+  .loc-pick{display:grid; grid-template-columns:repeat(4, 1fr); gap:8px;}
+  @media (max-width:560px){.loc-pick{grid-template-columns:repeat(2, 1fr);}}
+  .loc-tile{
+    position:relative; background:var(--panel-2); border:1px solid var(--border);
+    border-radius:var(--radius); padding:10px 8px 8px; cursor:pointer; text-align:center;
+    color:var(--muted); font-family:'Inter'; transition:border-color .12s, background .12s;
+  }
+  .loc-tile svg{width:100%; height:46px; display:block;}
+  .loc-tile .loc-tile-name{
+    font-family:'Oswald', sans-serif; text-transform:uppercase; font-size:12.5px;
+    letter-spacing:0.5px; font-weight:600; margin-top:6px; display:block;
+  }
+  .loc-tile .loc-check{
+    position:absolute; top:5px; right:5px; width:16px; height:16px; border-radius:50%;
+    border:1px solid var(--border); font-size:10px; line-height:14px; color:transparent;
+  }
+  .loc-tile.on{border-color:var(--lc); color:var(--lc); background:color-mix(in srgb, var(--lc) 13%, var(--panel-2));}
+  .loc-tile.on .loc-check{background:var(--lc); border-color:var(--lc); color:#14171b; font-weight:700;}
+  .loc-warn{
+    margin-top:8px; font-size:12px; color:#e8b04a; background:var(--amber-soft);
+    border:1px solid var(--amber-dim); border-radius:var(--radius); padding:7px 10px; display:none;
+  }
+  .card-locs{display:flex; gap:5px; margin-top:8px; flex-wrap:wrap;}
+  .loc-badge{
+    display:inline-flex; align-items:center; gap:4px;
+    font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:0.4px;
+    padding:3px 7px 3px 5px; border-radius:2px; color:var(--lc);
+    border:1px solid color-mix(in srgb, var(--lc) 55%, transparent);
+    background:color-mix(in srgb, var(--lc) 13%, transparent);
+  }
+  .loc-badge svg{width:17px; height:11px;}
+
+  .locaux-grid{display:grid; grid-template-columns:repeat(4, minmax(240px, 1fr)); gap:14px; align-items:start;}
+  @media (max-width:1100px){.locaux-grid{grid-template-columns:repeat(2, 1fr);}}
+  @media (max-width:640px){.locaux-grid{grid-template-columns:1fr;}}
+  .loc-panel{background:var(--panel); border:1px solid var(--border-soft); border-top:3px solid var(--lc); border-radius:var(--radius);}
+  .loc-visual{
+    color:var(--lc); padding:18px 22px 10px;
+    background:linear-gradient(180deg, color-mix(in srgb, var(--lc) 12%, transparent), transparent);
+  }
+  .loc-visual svg{width:100%; height:110px; display:block;}
+  .loc-panel-head{display:flex; align-items:baseline; justify-content:space-between; padding:4px 14px 12px; border-bottom:1px solid var(--border-soft);}
+  .loc-panel-name{font-family:'Stardos Stencil', cursive; font-size:21px; letter-spacing:1px; text-transform:uppercase; color:var(--text);}
+  .loc-panel-count{font-family:'JetBrains Mono'; font-size:11px; color:var(--muted);}
+  .loc-list{padding:10px; display:flex; flex-direction:column; gap:6px;}
+  .loc-row{
+    display:flex; align-items:center; gap:8px; background:var(--panel-2); border:1px solid var(--border-soft);
+    border-radius:var(--radius); padding:8px 10px; cursor:pointer;
+  }
+  .loc-row:hover{border-color:var(--muted-2);}
+  .loc-row.past{opacity:0.5;}
+  .loc-row.conflict{border-color:var(--red); background:var(--red-soft);}
+  .loc-row-date{font-family:'JetBrains Mono'; font-size:11.5px; color:var(--text); flex:none; width:92px;}
+  .loc-row-name{flex:1; min-width:0; font-size:12.5px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .loc-row-st{flex:none; font-size:9.5px; text-transform:uppercase; font-weight:700; letter-spacing:0.4px; color:var(--muted);}
+  .loc-row-st.warn{color:var(--red);}
+
+  .attach-empty{font-size:12px; color:var(--muted-2); font-family:'JetBrains Mono'; padding:2px 0;}
+  .card-clip{
+    display:inline-flex; align-items:center; gap:3px;
+    font-family:'JetBrains Mono'; font-size:10.5px; color:var(--muted);
+  }
+
+  footer{
+    text-align:center; padding:20px; font-family:'JetBrains Mono'; font-size:10.5px;
+    color:var(--muted-2); letter-spacing:0.5px;
+  }
+
+  input[type=file]{display:none;}
+
+  /* ---------- CARNET D'ADRESSES ---------- */
+  .contacts-wrap{padding-top:2px;}
+  .letter-group{margin-bottom:26px;}
+  .letter-head{display:flex; align-items:center; gap:14px; margin:26px 0 14px;}
+  .letter-head:first-child{margin-top:4px;}
+  .letter-badge{
+    font-family:'Stardos Stencil', cursive; font-size:26px; color:var(--rust);
+    border:2px solid var(--rust); width:42px; height:42px; border-radius:4px;
+    display:flex; align-items:center; justify-content:center; background:rgba(181,98,47,0.12);
+    flex:none;
+  }
+  .letter-line{flex:1; height:1px; background:repeating-linear-gradient(90deg, var(--border) 0 6px, transparent 6px 12px);}
+  .rolodex-grid{
+    display:grid; grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)); gap:16px;
+  }
+  .contact-card{
+    background:var(--kraft);
+    color:#2c2510;
+    border-radius:3px;
+    padding:16px 16px 14px 28px;
+    position:relative;
+    box-shadow:0 3px 0 var(--kraft-dk), 0 10px 20px rgba(0,0,0,0.35);
+    border:1px solid var(--kraft-dk);
+    cursor:pointer;
+    transition:transform .12s;
+  }
+  .contact-card:hover{transform:translateY(-2px);}
+  .contact-card::before{
+    content:'';
+    position:absolute; left:9px; top:14px; bottom:14px; width:5px;
+    background-image:radial-gradient(circle, var(--bg) 2.6px, transparent 2.8px);
+    background-size:5px 20px; background-repeat:repeat-y; opacity:0.85;
+  }
+  .contact-tab{
+    position:absolute; top:-11px; right:18px;
+    background:var(--olive); color:#f4f1e6;
+    font-family:'Stardos Stencil', cursive; font-size:13px;
+    padding:4px 11px 5px; border-radius:2px 2px 0 0; letter-spacing:1px;
+    box-shadow:0 2px 5px rgba(0,0,0,0.35);
+  }
+  .contact-tab.st-annule{background:var(--rust-dk);}
+  .contact-name{
+    font-family:'Oswald', sans-serif; font-weight:700; font-size:16.5px; text-transform:uppercase;
+    margin:1px 0 9px; color:#241f0d; letter-spacing:0.2px; line-height:1.2;
+  }
+  .contact-row{
+    font-family:'JetBrains Mono', monospace; font-size:11.5px; margin-bottom:4px;
+    color:#524829; display:flex; gap:6px; align-items:baseline;
+  }
+  .contact-row b{color:#241f0d;}
+  .contact-stats{
+    margin-top:11px; padding-top:10px; border-top:1px dashed var(--kraft-line);
+    display:flex; flex-wrap:wrap; gap:6px;
+  }
+  .contact-status-chip{
+    font-size:9.5px; text-transform:uppercase; font-weight:700; padding:3px 8px;
+    border-radius:10px; background:rgba(44,37,16,0.1); color:#524829; letter-spacing:0.4px;
+  }
+  .contact-status-chip.current{background:var(--olive); color:#f4f1e6;}
+  .contact-empty{
+    text-align:center; padding:70px 20px; color:var(--muted-2);
+    font-family:'JetBrains Mono'; font-size:13px;
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brandblock">
+      <h1 class="brand brand-title">Sponsors <span>AmtS</span></h1>
+    </div>
+    <div class="view-toggle" id="viewToggle">
+      <button class="view-btn active" data-view="board">Tableau</button>
+      <button class="view-btn" data-view="contacts">Carnet d'adresses</button>
+    </div>
+    <div class="topbar-actions">
+      <div class="search-box">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" id="searchInput" placeholder="Rechercher un sponsor, un représentant...">
+      </div>
+      <button class="btn btn-ghost btn-sm" id="exportBtn" title="Télécharger une sauvegarde JSON">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Export
+      </button>
+      <button class="btn btn-ghost btn-sm" id="importBtn" title="Importer une sauvegarde JSON">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        Import
+      </button>
+      <input type="file" id="importFile" accept=".json">
+      <button class="btn btn-primary" id="newBtn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Nouveau sponsor
+      </button>
+    </div>
+  </div>
+  <div class="stats-row" id="statsRow"></div>
+  <div class="sync" id="sync" role="status">Connexion…</div>
+</header>
+
+<main>
+  <div class="board" id="board"></div>
+  <div class="contacts-wrap" id="contactsWrap" style="display:none;">
+    <div class="rolodex" id="rolodex"></div>
+  </div>
+</main>
+
+<footer>SPONSORS AMTS · OUTIL DE SUIVI INTERNE · LISTE COMMUNE</footer>
+
+<!-- MODAL -->
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <div class="modal-head">
+      <h2 id="modalTitle">Nouveau sponsor</h2>
+      <button class="modal-close" id="modalCloseBtn">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="grid2">
+        <div class="field">
+          <label>Société / sponsor *</label>
+          <input type="text" id="f_name" placeholder="Ex: Dupont SPRL">
+        </div>
+        <div class="field">
+          <label>Type de sponsoring</label>
+          <input type="text" id="f_type" placeholder="Ex: logo, stand, partenaire principal...">
+        </div>
+      </div>
+      <div class="grid2">
+        <div class="field">
+          <label>Email</label>
+          <input type="email" id="f_email" placeholder="client@email.com">
+        </div>
+        <div class="field">
+          <label>Téléphone</label>
+          <input type="tel" id="f_phone" placeholder="+32 4xx xx xx xx">
+        </div>
+      </div>
+      <div class="grid2">
+        <div class="field">
+          <label>Représentant</label>
+          <input type="text" id="f_rep" placeholder="Qui suit ce sponsor ?">
+        </div>
+        <div class="field">
+          <label>Montant du sponsoring (€)</label>
+          <input type="text" id="f_acompte" placeholder="Ex: 500">
+        </div>
+      </div>
+      <input type="date" id="f_date" hidden>
+      <input type="number" id="f_guests" hidden>
+
+
+      <div class="field">
+        <label>Notes</label>
+        <textarea id="f_notes" placeholder="Contreparties proposées, remarques internes..."></textarea>
+      </div>
+
+      <div class="field">
+        <label>Historique des contacts</label>
+        <textarea id="f_contactlog" placeholder="Ex: 12/08 - Appelé, laissé message vocal.&#10;14/08 - Client a répondu par mail, demande une visite."></textarea>
+        <div class="helptext">Note ici tes échanges avec le client (appels, mails, visites...). Ce champ est libre, à compléter manuellement.</div>
+      </div>
+
+      <div class="field">
+        <label>Pièces jointes (emails, devis, PDF...)</label>
+        <div class="attach-block">
+          <div class="attach-list" id="attachList"></div>
+          <button type="button" class="btn btn-ghost btn-sm" id="attachAddBtn">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+            Joindre un fichier
+          </button>
+          <input type="file" id="attachInput" multiple>
+        </div>
+        <div class="helptext" id="attachHelp">PDF, images, emails (.eml, .msg), Word ou Excel — 5 Mo max par fichier. Les fichiers sont partagés avec la fiche.</div>
+      </div>
+
+      <div class="field">
+        <label>Note après l'événement</label>
+        <textarea id="f_postnote" placeholder="Déroulement, retour du client, incidents, points à améliorer pour la prochaine fois..."></textarea>
+        <div class="helptext">À compléter une fois l'événement passé, pour garder une trace pour la prochaine édition avec ce sponsor.</div>
+      </div>
+
+      <div class="field">
+        <label>Statut</label>
+        <div class="status-select" id="statusSelect">
+          <div class="status-pill" data-s="information">Info</div>
+          <div class="status-pill" data-s="contacte">Intéressé</div>
+          <div class="status-pill" data-s="acompte">Facturé</div>
+          <div class="status-pill" data-s="confirme">Payé</div>
+          <div class="status-pill" data-s="annule">Pas intéressé</div>
+        </div>
+      </div>
+
+      <div class="field" id="historyField" style="display:none;">
+        <label>Historique des statuts</label>
+        <div class="history-box" id="historyBox"></div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="danger-txt" id="deleteBtn" style="display:none;">Supprimer ce sponsor</button>
+      <div style="margin-left:auto; display:flex; gap:8px;">
+        <button class="btn btn-ghost" id="cancelBtn">Annuler</button>
+        <button class="btn btn-primary" id="saveBtn">Enregistrer</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="overlay open" id="loginOverlay">
+  <form class="modal login" id="loginForm" autocomplete="off">
+    <div class="modal-head"><h2>Sponsors AmtS</h2></div>
+    <div class="modal-body">
+      <div class="field">
+        <label for="loginPw">Code équipe</label>
+        <input type="password" id="loginPw" required minlength="12" autocomplete="off">
+        <div class="helptext">Le code commun de l'équipe. Le plus simple : ouvrir le lien d'invitation reçu, l'appli se règle toute seule.</div>
+      </div>
+      <div class="field" id="fbField">
+        <label for="loginUrl">Adresse Firebase</label>
+        <input type="url" id="loginUrl" placeholder="https://xxxx-default-rtdb.europe-west1.firebasedatabase.app">
+      </div>
+      <div class="loc-warn" id="loginErr"></div>
+    </div>
+    <div class="modal-foot"><button class="btn btn-primary" type="submit" id="loginBtn" style="margin-left:auto">Se connecter</button></div>
+  </form>
+</div>
+<div class="overlay" id="setOverlay">
+  <div class="modal login">
+    <div class="modal-head"><h2>Réglages</h2><button class="modal-close" id="setClose" type="button">&times;</button></div>
+    <div class="modal-body">
+      <p class="helptext" style="font-size:13px;margin:0">Envoie ce lien aux personnes de l'équipe : en l'ouvrant, leur appareil est réglé en un clic. Il contient le code équipe, ne le partage pas ailleurs.</p>
+      <input type="text" id="inviteLink" readonly>
+      <button class="btn btn-primary" type="button" id="copyInvite">Copier le lien d'invitation</button>
+      <button class="btn btn-ghost" type="button" id="forgetBtn">Déconnecter cet appareil</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+(function(){
+    const COLUMNS = [
+    {key:'information', label:'Info'},
+    {key:'contacte', label:'Intéressé'},
+    {key:'acompte', label:'Facturé'},
+    {key:'confirme', label:'Payé'},
+    {key:'annule', label:'Pas intéressé'}
+  ];
+
+  const SVG_OPEN = '<svg viewBox="0 0 120 70" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">';
+  const LOCAUX = [
+    {key:'hangar', label:'Hangar', color:'#93a05c', svg: SVG_OPEN +
+      '<path d="M6 64V40C6 14 36 6 60 6s54 8 54 34v24"/><path d="M2 64h116"/>' +
+      '<path d="M28 64V36h64v28"/><path d="M44 36v28M60 36v28M76 36v28"/>' +
+      '<path d="M50 22h20" stroke-width="2.5"/></svg>'},
+    {key:'salle', label:'Salle', color:'#f2a20c', svg: SVG_OPEN +
+      '<rect x="6" y="8" width="108" height="56" rx="2"/>' +
+      '<circle cx="34" cy="28" r="8"/><circle cx="62" cy="46" r="8"/><circle cx="90" cy="28" r="8"/>' +
+      '<path d="M34 14v2M34 40v2M20 28h2M46 28h2M62 32v2M62 58v2M48 46h2M74 46h2M90 14v2M90 40v2M76 28h2M102 28h2" stroke-width="3.5"/></svg>'},
+    {key:'briefing', label:'Briefing room', color:'#5b8fc7', svg: SVG_OPEN +
+      '<rect x="26" y="6" width="68" height="26" rx="2"/><path d="M36 15h30M36 23h18" stroke-width="2.5"/>' +
+      '<path d="M22 46h14M46 46h14M70 46h14M94 46h8M14 60h14M38 60h14M62 60h14M86 60h14" stroke-width="6"/></svg>'},
+    {key:'parking', label:'Parking', color:'#c9703a', svg: SVG_OPEN +
+      '<path d="M8 12v46M34 12v46M60 12v46M86 12v46M112 12v46"/><path d="M4 12h112"/>' +
+      '<rect x="14" y="26" width="14" height="26" rx="4" stroke-width="2.5"/>' +
+      '<rect x="66" y="26" width="14" height="26" rx="4" stroke-width="2.5"/>' +
+      '<path d="M43 50V28h6a6 6 0 0 1 0 12h-6" stroke-width="3.5"/></svg>'}
+  ];
+  function locOf(key){ return LOCAUX.find(l => l.key === key); }
+
+  // l'ancienne option "Parking" devient un local à part entière
+  function migrate(data){
+    data.forEach(r => {
+      if(r.status === 'confirmation') r.status = 'confirme';
+      if(!Array.isArray(r.locaux)) r.locaux = [];
+      if(r.parking && !r.locaux.includes('parking')) r.locaux.push('parking');
+      delete r.parking;
+    });
+    return data;
+  }
+
+  let reservations = [];
+  let editingId = null;
+  let currentStatus = 'information';
+  let searchTerm = '';
+  let showCancelled = false;
+
+  // ---------- DONNÉES PARTAGÉES (Firebase Realtime Database) ----------
+  // Adresse de ta base Firebase : colle-la ici pour que personne n'ait à la saisir.
+  const FIREBASE_URL = '';
+  const MAX_FILE = 5 * 1024 * 1024;
+  const POLL_MS = 5000;
+  const CFG_KEY = 'amts_sponsors_cfg';
+  let cfg = null, canWrite = true, pendingRender = false, loggedIn = false, pollTimer = null, pending = 0;
+  const chains = {};
+  const syncEl = document.getElementById('sync');
+  const toastEl = document.getElementById('toast');
+  const loginOverlay = document.getElementById('loginOverlay');
+  const loginErr = document.getElementById('loginErr');
+  let toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg; toastEl.classList.add('show');
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => toastEl.classList.remove('show'), 4000);
+  }
+  function setSync(msg, cls){
+    syncEl.textContent = msg; syncEl.className = 'sync ' + (cls || '');
+    if(loggedIn){
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = 'Réglages';
+      b.addEventListener('click', openSettings); syncEl.appendChild(b);
+    }
+  }
+  function readCfg(){ try{ return JSON.parse(localStorage.getItem(CFG_KEY)) || null; }catch(e){ return null; } }
+  function writeCfg(c){ try{ if(c) localStorage.setItem(CFG_KEY, JSON.stringify(c)); else localStorage.removeItem(CFG_KEY); }catch(e){} }
+  function normUrl(u){ return String(u || '').trim().replace(/\/+$/, ''); }
+  function validUrl(u){ return /^https:\/\/[a-z0-9-]+(\.[a-z0-9-]+)*\.(firebaseio\.com|firebasedatabase\.app)$/i.test(u); }
+  function validCode(c){ return /^[A-Za-z0-9_-]{12,64}$/.test(c); }
+  function base(){ return cfg.url + '/sponsors/' + cfg.code; }
+  async function fb(path, method, body){
+    let res;
+    try{
+      res = await fetch(base() + path + '.json', {method: method || 'GET', headers: body !== undefined ? {'Content-Type': 'application/json'} : {}, body: body !== undefined ? JSON.stringify(body) : undefined});
+    }catch(e){ throw {code: 'network'}; }
+    if(res.status === 401 || res.status === 403) throw {code: 'denied'};
+    if(res.status === 404) throw {code: 'nourl'};
+    if(!res.ok) throw {code: 'http' + res.status};
+    return res.json();
+  }
+  function failMsg(e){
+    if(e.code === 'network') return 'Pas de connexion à Firebase. Vérifie ta connexion internet.';
+    if(e.code === 'denied') return 'Firebase refuse l\'accès : vérifie les règles de la base (voir LISEZ-MOI).';
+    if(e.code === 'nourl') return 'Adresse Firebase introuvable : vérifie-la.';
+    if(e.code === 'too_big') return 'fichier trop lourd (5 Mo max).';
+    return 'Enregistrement impossible pour le moment.';
+  }
+  function clean(r){ return JSON.parse(JSON.stringify(r)); }
+  function queue(id, fn){
+    pending++;
+    chains[id] = (chains[id] || Promise.resolve()).then(fn).catch(e => toast(failMsg(e))).finally(() => { pending--; });
+    return chains[id];
+  }
+  // une seule écriture à la fois par fiche
+  function persist(r){ const body = clean(r); return queue(r.id, () => fb('/items/' + r.id, 'PUT', body)); }
+  function removeFiles(list){ (list || []).forEach(a => { if(/^[a-f0-9]{24}$/.test(a.id || '')) queue('f' + a.id, () => fb('/files/' + a.id, 'DELETE')); }); }
+  function removeDoc(id, attachments){
+    removeFiles(attachments);
+    return queue(id, () => fb('/items/' + id, 'DELETE'));
+  }
+  function safeRender(){
+    if(document.activeElement && document.activeElement.classList.contains('rep-input')){ pendingRender = true; return; }
+    render();
+  }
+  async function refresh(first){
+    if(!loggedIn || (pending && !first)) return;
+    try{
+      const d = await fb('/items');
+      if(pending && !first) return;
+      reservations = migrate(Object.values(d || {}).filter(r => r && r.id));
+      setSync('Liste commune · à jour à ' + new Date().toLocaleTimeString('fr-BE', {hour:'2-digit', minute:'2-digit', second:'2-digit'}), 'ok');
+      safeRender();
+    }catch(e){ setSync(failMsg(e), 'err'); if(first) throw e; }
+  }
+  function startPolling(){
+    clearInterval(pollTimer);
+    pollTimer = setInterval(() => { if(!document.hidden) refresh(); }, POLL_MS);
+  }
+  function showLogin(msg){
+    loggedIn = false; clearInterval(pollTimer);
+    document.getElementById('fbField').style.display = FIREBASE_URL ? 'none' : '';
+    loginOverlay.classList.add('open');
+    if(msg){ loginErr.textContent = msg; loginErr.style.display = 'block'; }
+    setTimeout(() => document.getElementById('loginPw').focus(), 50);
+  }
+  async function start(c){
+    cfg = c; loggedIn = true;
+    await refresh(true);
+    writeCfg(cfg);
+    loginOverlay.classList.remove('open');
+    startPolling();
+  }
+  document.getElementById('loginForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const btn = document.getElementById('loginBtn');
+    const c = {code: document.getElementById('loginPw').value.trim(), url: normUrl(FIREBASE_URL || document.getElementById('loginUrl').value)};
+    loginErr.style.display = 'none';
+    if(!validCode(c.code)){ loginErr.textContent = 'Le code équipe doit faire au moins 12 caractères (lettres, chiffres, - ou _).'; loginErr.style.display = 'block'; return; }
+    if(!validUrl(c.url)){ loginErr.textContent = "L'adresse Firebase doit ressembler à https://xxxx-default-rtdb.europe-west1.firebasedatabase.app"; loginErr.style.display = 'block'; return; }
+    btn.disabled = true;
+    try{ await start(c); document.getElementById('loginPw').value = ''; }
+    catch(err){ loggedIn = false; loginErr.textContent = failMsg(err); loginErr.style.display = 'block'; }
+    btn.disabled = false;
+  });
+  function inviteUrl(){
+    const p = new URLSearchParams({c: cfg.code});
+    if(!FIREBASE_URL) p.set('db', cfg.url);
+    return location.origin + location.pathname + '#' + p.toString();
+  }
+  function openSettings(){
+    document.getElementById('inviteLink').value = inviteUrl();
+    document.getElementById('setOverlay').classList.add('open');
+  }
+  document.getElementById('setClose').addEventListener('click', () => document.getElementById('setOverlay').classList.remove('open'));
+  document.getElementById('copyInvite').addEventListener('click', async () => {
+    const inp = document.getElementById('inviteLink');
+    try{ await navigator.clipboard.writeText(inp.value); toast('Lien copié.'); }
+    catch(e){ inp.select(); toast('Sélectionne le lien et copie-le.'); }
+  });
+  document.getElementById('forgetBtn').addEventListener('click', () => {
+    writeCfg(null); cfg = null; reservations = []; render();
+    document.getElementById('setOverlay').classList.remove('open');
+    setSync('Appareil déconnecté.'); showLogin();
+  });
+  document.addEventListener('visibilitychange', () => { if(!document.hidden) refresh(); });
+  async function connect(){
+    // lien d'invitation : #c=CODE&db=URL
+    let c = readCfg();
+    if(location.hash.length > 1){
+      const p = new URLSearchParams(location.hash.slice(1));
+      if(p.get('c')) c = {code: p.get('c'), url: normUrl(FIREBASE_URL || p.get('db'))};
+      history.replaceState(null, '', location.pathname + location.search);
+    }
+    if(FIREBASE_URL && c) c.url = normUrl(FIREBASE_URL);
+    if(!c || !validCode(c.code) || !validUrl(c.url)){ setSync('Pas encore connecté.'); showLogin(); return; }
+    try{ await start(c); }
+    catch(e){ loggedIn = false; showLogin(failMsg(e)); }
+  }
+
+  function seed(){
+    return [];
+  }
+  function uid(){
+    return 'SP-' + new Date().getFullYear() + '-' + Math.random().toString(36).slice(2,7).toUpperCase();
+  }
+  function fmtDate(d){
+    if(!d) return null;
+    const dt = new Date(d + 'T00:00:00');
+    return dt.toLocaleDateString('fr-BE', {day:'2-digit', month:'short', year:'numeric'});
+  }
+  function isSoon(d){
+    if(!d) return false;
+    const diff = (new Date(d) - new Date());
+    const days = diff / (1000*60*60*24);
+    return days >= 0 && days <= 21;
+  }
+  function nowStr(){
+    return new Date().toLocaleString('fr-BE', {day:'2-digit', month:'short', hour:'2-digit', minute:'2-digit'});
+  }
+
+  const boardEl = document.getElementById('board');
+  const statsRow = document.getElementById('statsRow');
+
+  function render(){
+    // stats
+    const counts = {};
+    COLUMNS.forEach(c => counts[c.key] = 0);
+    let upcoming = 0;
+    reservations.forEach(r => {
+      counts[r.status] = (counts[r.status]||0) + 1;
+      if(isSoon(r.date) && r.status !== 'annule') upcoming++;
+    });
+    statsRow.innerHTML = COLUMNS.map(c => c.key === 'annule'
+      ? `<button type="button" class="stat-chip ${showCancelled ? 'active':''}" id="cancelledChip" aria-pressed="${showCancelled}" title="Afficher / masquer les sponsors pas intéressés"><span class="n">${counts[c.key]}</span><span class="lbl">${c.label}</span><span class="eye">${showCancelled ? 'Masquer' : 'Voir'}</span></button>`
+      : `<div class="stat-chip"><span class="n">${counts[c.key]}</span><span class="lbl">${c.label}</span></div>`
+    ).join('');
+
+    document.getElementById('cancelledChip').addEventListener('click', () => {
+      showCancelled = !showCancelled;
+      if(showCancelled) document.querySelector('.view-btn[data-view="board"]').click();
+      render();
+      if(showCancelled){
+        const c = boardEl.querySelector('.column[data-status="annule"]');
+        if(c) c.scrollIntoView({behavior:'smooth', block:'nearest', inline:'nearest'});
+      }
+    });
+
+    // board : la colonne "Annulé" n'apparaît que sur demande
+    const visibleCols = COLUMNS.filter(c => c.key !== 'annule' || showCancelled);
+    boardEl.style.setProperty('--cols', visibleCols.length);
+    boardEl.innerHTML = '';
+    visibleCols.forEach(col => {
+      const colEl = document.createElement('div');
+      colEl.className = 'column';
+      colEl.dataset.status = col.key;
+
+      const head = document.createElement('div');
+      head.className = 'col-head';
+      head.innerHTML = `<span class="col-dot"></span><span class="col-title">${col.label}</span><span class="col-count">${0}</span>`;
+      colEl.appendChild(head);
+
+      const body = document.createElement('div');
+      body.className = 'col-body';
+
+      let items = reservations.filter(r => r.status === col.key);
+      if(searchTerm){
+        const s = searchTerm.toLowerCase();
+        items = items.filter(r =>
+          (r.name||'').toLowerCase().includes(s) ||
+          (r.email||'').toLowerCase().includes(s) ||
+          (r.date||'').includes(s) ||
+          (r.type||'').toLowerCase().includes(s) ||
+          (r.notes||'').toLowerCase().includes(s) ||
+          (r.rep||'').toLowerCase().includes(s)
+        );
+      }
+      items.sort((a,b) => {
+        if(a.date && b.date) return a.date.localeCompare(b.date);
+        if(a.date) return -1;
+        if(b.date) return 1;
+        return (b.createdAt||0) - (a.createdAt||0);
+      });
+
+      head.querySelector('.col-count').textContent = items.length;
+
+      if(items.length === 0){
+        body.innerHTML = `<div class="col-empty">Aucun sponsor</div>`;
+      }else{
+        items.forEach(r => body.appendChild(renderCard(r, col.key)));
+      }
+
+      colEl.appendChild(body);
+
+      colEl.addEventListener('dragover', e => { e.preventDefault(); colEl.classList.add('drag-over'); });
+      colEl.addEventListener('dragleave', () => colEl.classList.remove('drag-over'));
+      colEl.addEventListener('drop', e => {
+        e.preventDefault();
+        colEl.classList.remove('drag-over');
+        const id = e.dataTransfer.getData('text/plain');
+        moveTo(id, col.key);
+      });
+
+      boardEl.appendChild(colEl);
+    });
+
+    renderContacts();
+  }
+
+  // ---------- LOCAUX ----------
+  // demandes actives (non annulées) qui occupent un local à une date donnée
+  function clashes(locKey, date, exceptId){
+    if(!date) return [];
+    return reservations.filter(r => r.id !== exceptId && r.status !== 'annule' &&
+      r.date === date && (r.locaux||[]).includes(locKey));
+  }
+
+  function renderLocaux(){
+    const grid = document.getElementById('locauxGrid');
+    if(!grid) return;
+    const today = new Date().toISOString().slice(0,10);
+    const s = searchTerm.toLowerCase();
+    grid.innerHTML = LOCAUX.map(l => {
+      let items = reservations.filter(r => r.status !== 'annule' && (r.locaux||[]).includes(l.key));
+      const total = items.length;
+      if(s) items = items.filter(r => (r.name||'').toLowerCase().includes(s) || (r.date||'').includes(s));
+      items.sort((a,b) => {
+        const pa = a.date && a.date < today, pb = b.date && b.date < today;
+        if(pa !== pb) return pa ? 1 : -1;
+        if(!a.date || !b.date) return a.date ? -1 : (b.date ? 1 : 0);
+        return pa ? b.date.localeCompare(a.date) : a.date.localeCompare(b.date);
+      });
+      const rows = items.map(r => {
+        const conflict = clashes(l.key, r.date, r.id).length > 0;
+        const past = r.date && r.date < today;
+        const st = COLUMNS.find(c => c.key === r.status)?.label || r.status;
+        return `<div class="loc-row ${conflict ? 'conflict':''} ${past ? 'past':''}" data-open-id="${r.id}">
+          <span class="loc-row-date">${r.date ? fmtDate(r.date) : 'Sans date'}</span>
+          <span class="loc-row-name">${escapeHtml(r.name || 'Sans nom')}</span>
+          <span class="loc-row-st ${conflict ? 'warn':''}">${conflict ? 'Conflit' : escapeHtml(st)}</span>
+        </div>`;
+      }).join('');
+      return `<div class="loc-panel" style="--lc:${l.color}">
+        <div class="loc-visual">${l.svg}</div>
+        <div class="loc-panel-head">
+          <span class="loc-panel-name">${l.label}</span>
+          <span class="loc-panel-count">${total} demande${total > 1 ? 's' : ''}</span>
+        </div>
+        <div class="loc-list">${rows || '<div class="col-empty">Aucune demande</div>'}</div>
+      </div>`;
+    }).join('');
+    grid.querySelectorAll('.loc-row').forEach(row => {
+      row.addEventListener('click', () => openModal(row.dataset.openId));
+    });
+  }
+
+  // ---------- CARNET D'ADRESSES ----------
+  function groupKey(name){
+    const c = (name || '?').trim().charAt(0).toUpperCase();
+    return c && /[A-ZÀ-Ý]/.test(c) ? c : '#';
+  }
+
+  function normName(s){
+    return (s || '')
+      .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .trim().toLowerCase().replace(/\s+/g, ' ');
+  }
+  function normEmail(s){ return (s || '').trim().toLowerCase(); }
+  function normPhone(s){ return (s || '').replace(/[^\d+]/g, ''); }
+
+  // Regroupe les demandes appartenant au même contact même si le nom,
+  // l'email ou le téléphone diffèrent légèrement d'une fiche à l'autre :
+  // deux demandes sont liées dès qu'elles partagent nom OU email OU téléphone.
+  function buildContactsList(){
+    const n = reservations.length;
+    const parent = Array.from({length:n}, (_,i) => i);
+    function find(x){ while(parent[x] !== x){ parent[x] = parent[parent[x]]; x = parent[x]; } return x; }
+    function union(a,b){ const ra=find(a), rb=find(b); if(ra !== rb) parent[ra] = rb; }
+
+    const byName = new Map(), byEmail = new Map(), byPhone = new Map();
+    reservations.forEach((r,i) => {
+      const nm = normName(r.name);
+      const em = normEmail(r.email);
+      const ph = normPhone(r.phone);
+      if(nm){ byName.has(nm) ? union(i, byName.get(nm)) : byName.set(nm, i); }
+      if(em){ byEmail.has(em) ? union(i, byEmail.get(em)) : byEmail.set(em, i); }
+      if(ph && ph.length >= 6){ byPhone.has(ph) ? union(i, byPhone.get(ph)) : byPhone.set(ph, i); }
+    });
+
+    const groups = new Map();
+    reservations.forEach((r,i) => {
+      const root = find(i);
+      if(!groups.has(root)) groups.set(root, []);
+      groups.get(root).push(r);
+    });
+
+    return Array.from(groups.values()).map(items => {
+      const sorted = [...items].sort((a,b) => (b.createdAt||0) - (a.createdAt||0));
+      const withName = sorted.find(i => i.name && i.name.trim());
+      const withEmail = sorted.find(i => i.email && i.email.trim());
+      const withPhone = sorted.find(i => i.phone && i.phone.trim());
+      return {
+        name: withName ? withName.name : '',
+        email: withEmail ? withEmail.email : '',
+        phone: withPhone ? withPhone.phone : '',
+        items
+      };
+    });
+  }
+
+  function renderContactCard(c){
+    const sorted = [...c.items].sort((a,b) => (b.createdAt||0) - (a.createdAt||0));
+    const latest = sorted[0];
+    const statusLabel = COLUMNS.find(col => col.key === latest.status)?.label || latest.status;
+    const statuses = [...new Set(c.items.map(i => i.status))];
+    return `
+      <div class="contact-card" data-open-id="${latest.id}">
+        <div class="contact-tab ${latest.status==='annule' ? 'st-annule':''}">${escapeHtml(statusLabel)}</div>
+        <div class="contact-name">${escapeHtml(c.name || 'Sans nom')}</div>
+        ${c.email ? `<div class="contact-row"><b>@</b> ${escapeHtml(c.email)}</div>` : ''}
+        ${c.phone ? `<div class="contact-row"><b>Tél</b> ${escapeHtml(c.phone)}</div>` : ''}
+        ${latest.rep ? `<div class="contact-row"><b>Rep.</b> ${escapeHtml(latest.rep)}</div>` : ''}
+        ${latest.date ? `<div class="contact-row"><b>Événement</b> ${fmtDate(latest.date)}</div>` : ''}
+        <div class="contact-stats">
+          ${c.items.length > 1 ? `<span class="contact-status-chip">${c.items.length} demandes</span>` : ''}
+          ${statuses.map(s => `<span class="contact-status-chip ${s===latest.status?'current':''}">${escapeHtml(COLUMNS.find(col=>col.key===s)?.label||s)}</span>`).join('')}
+        </div>
+      </div>
+    `;
+  }
+
+  function renderContacts(){
+    const rolodexEl = document.getElementById('rolodex');
+    if(!rolodexEl) return;
+    let contacts = buildContactsList();
+    if(searchTerm){
+      const s = searchTerm.toLowerCase();
+      contacts = contacts.filter(c =>
+        (c.name||'').toLowerCase().includes(s) ||
+        (c.email||'').toLowerCase().includes(s) ||
+        (c.phone||'').toLowerCase().includes(s)
+      );
+    }
+    if(contacts.length === 0){
+      rolodexEl.innerHTML = `<div class="contact-empty">Aucun contact pour le moment.<br>Crée une nouvelle demande pour l'ajouter au carnet.</div>`;
+      return;
+    }
+    contacts.sort((a,b) => (a.name||'').localeCompare(b.name||'', 'fr', {sensitivity:'base'}));
+    const groups = {};
+    contacts.forEach(c => {
+      const k = groupKey(c.name);
+      groups[k] = groups[k] || [];
+      groups[k].push(c);
+    });
+    const letters = Object.keys(groups).sort();
+    rolodexEl.innerHTML = letters.map(letter => `
+      <div class="letter-group">
+        <div class="letter-head">
+          <div class="letter-badge">${letter}</div>
+          <div class="letter-line"></div>
+        </div>
+        <div class="rolodex-grid">
+          ${groups[letter].map(c => renderContactCard(c)).join('')}
+        </div>
+      </div>
+    `).join('');
+
+    rolodexEl.querySelectorAll('.contact-card').forEach(card => {
+      card.addEventListener('click', () => {
+        const id = card.dataset.openId;
+        if(id) openModal(id);
+      });
+    });
+  }
+
+  function renderCard(r, colKey){
+    const idx = COLUMNS.findIndex(c => c.key === colKey);
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.dataset.status = colKey;
+    card.draggable = true;
+    card.dataset.id = r.id;
+
+    card.innerHTML = `
+      <div class="card-top">
+        <span class="card-tag">${r.id}</span>
+      </div>
+      <div class="card-name">${escapeHtml(r.name || 'Sans nom')}</div>
+      <div class="card-type">${escapeHtml(r.type || '')}</div>
+      ${r.acompte ? `<div class="card-amount">${escapeHtml(r.acompte)} €</div>` : ''}
+      ${colKey === 'information'
+        ? `<div class="card-rep-row">
+             <input type="text" class="rep-input" value="${escapeHtml(r.rep || '')}" placeholder="Représentant" aria-label="Représentant">
+             <button class="card-edit">Détails →</button>
+           </div>`
+        : (r.rep ? `<div class="card-rep">Représentant : <b>${escapeHtml(r.rep)}</b></div>` : '')}
+      <div class="card-foot">
+        <div class="card-move">
+          <button class="move-btn" data-dir="-1" ${idx===0?'disabled':''} title="Étape précédente">‹</button>
+          <button class="move-btn" data-dir="1" ${(idx===COLUMNS.length-1 || (!showCancelled && COLUMNS[idx+1].key==='annule'))?'disabled':''} title="Étape suivante">›</button>
+        </div>
+        ${r.attachments && r.attachments.length ? `<span class="card-clip" title="${r.attachments.length} pièce(s) jointe(s)">📎 ${r.attachments.length}</span>` : ''}
+        ${colKey === 'information' ? `<button class="nope-btn" title="Envoyer en « Pas intéressé »">✕ Pas intéressé</button>` : `<button class="card-edit">Détails →</button>`}
+      </div>
+    `;
+
+    card.addEventListener('dragstart', e => {
+      card.classList.add('dragging');
+      e.dataTransfer.setData('text/plain', r.id);
+    });
+    card.addEventListener('dragend', () => card.classList.remove('dragging'));
+
+    card.querySelectorAll('.move-btn').forEach(btn => {
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        const dir = parseInt(btn.dataset.dir);
+        const newIdx = idx + dir;
+        if(newIdx >= 0 && newIdx < COLUMNS.length){
+          moveTo(r.id, COLUMNS[newIdx].key);
+        }
+      });
+    });
+    card.querySelector('.card-edit').addEventListener('click', () => openModal(r.id));
+    card.addEventListener('dblclick', e => { if(!e.target.closest('input,button')) openModal(r.id); });
+
+    const nope = card.querySelector('.nope-btn');
+    if(nope) nope.addEventListener('click', e => { e.stopPropagation(); moveTo(r.id, 'annule'); });
+
+    const repInput = card.querySelector('.rep-input');
+    if(repInput){
+      if(!canWrite) repInput.readOnly = true;
+      repInput.addEventListener('focus', () => { card.draggable = false; });
+      repInput.addEventListener('blur', () => { card.draggable = true; });
+      let repTimer = null;
+      repInput.addEventListener('input', () => {
+        r.rep = repInput.value.trim();
+        clearTimeout(repTimer); repTimer = setTimeout(() => persist(r), 700);
+      });
+      repInput.addEventListener('keydown', e => { if(e.key === 'Enter') repInput.blur(); });
+      repInput.addEventListener('blur', () => {
+        clearTimeout(repTimer); persist(r);
+        if(pendingRender){ pendingRender = false; setTimeout(render, 0); }
+      });
+    }
+
+    return card;
+  }
+
+  function moveTo(id, newStatus){
+    const r = reservations.find(x => x.id === id);
+    if(!r || r.status === newStatus) return;
+    const oldLabel = COLUMNS.find(c=>c.key===r.status)?.label || r.status;
+    const newLabel = COLUMNS.find(c=>c.key===newStatus)?.label || newStatus;
+    r.status = newStatus;
+    r.history = r.history || [];
+    r.history.push(`${nowStr()} — ${oldLabel} → ${newLabel}`);
+    render();
+    persist(r);
+  }
+
+  function escapeHtml(s){
+    return String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+  }
+
+  // ---------- MODAL LOGIC ----------
+  const overlay = document.getElementById('overlay');
+  const modalTitle = document.getElementById('modalTitle');
+  const historyField = document.getElementById('historyField');
+  const historyBox = document.getElementById('historyBox');
+  const deleteBtn = document.getElementById('deleteBtn');
+  const statusSelect = document.getElementById('statusSelect');
+  const attachList = document.getElementById('attachList');
+  const attachInput = document.getElementById('attachInput');
+  let currentAttachments = [];
+
+  function fmtSize(bytes){
+    if(!bytes && bytes !== 0) return '';
+    if(bytes < 1024) return bytes + ' o';
+    if(bytes < 1024*1024) return (bytes/1024).toFixed(0) + ' Ko';
+    return (bytes/(1024*1024)).toFixed(1) + ' Mo';
+  }
+
+  function renderAttachList(){
+    if(currentAttachments.length === 0){
+      attachList.innerHTML = `<div class="attach-empty">Aucune pièce jointe.</div>`;
+      return;
+    }
+    attachList.innerHTML = currentAttachments.map(a => `
+      <div class="attach-item" data-id="${a.id}">
+        <div class="attach-icon">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        </div>
+        <div class="attach-info">
+          <div class="attach-name">${/^[a-f0-9]{24}$/.test(a.id || '') ? `<a href="#" class="attach-open" data-id="${a.id}">${escapeHtml(a.name)}</a>` : escapeHtml(a.name)}</div>
+          <div class="attach-size">${fmtSize(a.size)}</div>
+        </div>
+        <button type="button" class="attach-remove" data-id="${a.id}" title="Retirer">&times;</button>
+      </div>
+    `).join('');
+
+    attachList.querySelectorAll('.attach-remove').forEach(btn => {
+      btn.addEventListener('click', () => {
+        removedFiles.push(...currentAttachments.filter(a => a.id === btn.dataset.id));
+        currentAttachments = currentAttachments.filter(a => a.id !== btn.dataset.id);
+        renderAttachList();
+      });
+    });
+  }
+
+  document.getElementById('attachAddBtn').addEventListener('click', () => attachInput.click());
+  let addedFiles = [], removedFiles = [], savingModal = false;
+  function readB64(file){
+    return new Promise((ok, ko) => { const fr = new FileReader(); fr.onload = () => ok(String(fr.result).split(',')[1] || ''); fr.onerror = ko; fr.readAsDataURL(file); });
+  }
+  function hexId(){ const a = new Uint8Array(12); crypto.getRandomValues(a); return Array.from(a, b => b.toString(16).padStart(2, '0')).join(''); }
+  attachInput.addEventListener('change', async e => {
+    const files = Array.from(e.target.files || []);
+    attachInput.value = '';
+    for(const file of files){
+      if(file.size > MAX_FILE){ toast('« ' + file.name + ' » refusé : ' + failMsg({code: 'too_big'})); continue; }
+      toast('Envoi de « ' + file.name + ' »…');
+      try{
+        const id = hexId();
+        const name = file.name.replace(/[\x00-\x1f\x7f]/g, '').slice(0, 180);
+        await fb('/files/' + id, 'PUT', {name, type: file.type || 'application/octet-stream', size: file.size, data: await readB64(file)});
+        const att = {id, name, size: file.size, type: file.type};
+        currentAttachments.push(att); addedFiles.push(att);
+        renderAttachList();
+        toast('« ' + file.name + ' » ajouté. Pense à enregistrer la fiche.');
+      }catch(err){ toast('« ' + file.name + ' » refusé : ' + failMsg(err)); }
+    }
+  });
+  attachList.addEventListener('click', async e => {
+    const link = e.target.closest('.attach-open');
+    if(!link) return;
+    e.preventDefault();
+    toast('Téléchargement…');
+    try{
+      const f = await fb('/files/' + link.dataset.id);
+      if(!f || !f.data){ toast('Ce fichier n\'existe plus.'); return; }
+      const bin = atob(f.data), bytes = new Uint8Array(bin.length);
+      for(let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      const url = URL.createObjectURL(new Blob([bytes], {type: f.type || 'application/octet-stream'}));
+      const a = document.createElement('a'); a.href = url; a.download = f.name || 'fichier';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 5000);
+      toastEl.classList.remove('show');
+    }catch(err){ toast(failMsg(err)); }
+  });
+
+  function openModal(id){
+    editingId = id || null;
+    const r = id ? reservations.find(x => x.id === id) : null;
+
+    modalTitle.textContent = r ? 'Détails du sponsor' : 'Nouveau sponsor';
+    document.getElementById('f_name').value = r?.name || '';
+    document.getElementById('f_type').value = r?.type || '';
+    document.getElementById('f_rep').value = r?.rep || '';
+    document.getElementById('f_email').value = r?.email || '';
+    document.getElementById('f_phone').value = r?.phone || '';
+    document.getElementById('f_date').value = r?.date || '';
+    document.getElementById('f_guests').value = r?.guests || '';
+    document.getElementById('f_acompte').value = r?.acompte || '';
+    document.getElementById('f_notes').value = r?.notes || '';
+    document.getElementById('f_contactlog').value = r?.contactLog || '';
+    document.getElementById('f_postnote').value = r?.postNote || '';
+
+    currentAttachments = r?.attachments ? [...r.attachments] : [];
+    renderAttachList();
+
+    currentStatus = r?.status || 'information';
+    updateStatusPills();
+
+    if(r && r.history && r.history.length){
+      historyField.style.display = '';
+      historyBox.innerHTML = r.history.map(h => `<div>${escapeHtml(h)}</div>`).join('');
+    }else{
+      historyField.style.display = 'none';
+    }
+
+    deleteBtn.style.display = r ? '' : 'none';
+    overlay.classList.add('open');
+    setTimeout(() => document.getElementById('f_name').focus(), 50);
+  }
+
+  function updateStatusPills(){
+    statusSelect.querySelectorAll('.status-pill').forEach(p => {
+      p.classList.toggle('active', p.dataset.s === currentStatus);
+    });
+  }
+  statusSelect.addEventListener('click', e => {
+    const pill = e.target.closest('.status-pill');
+    if(!pill) return;
+    currentStatus = pill.dataset.s;
+    updateStatusPills();
+  });
+
+  function closeModal(){
+    // fichiers envoyés puis fiche non enregistrée : on les retire de Firebase
+    if(!savingModal) removeFiles(addedFiles);
+    savingModal = false; addedFiles = []; removedFiles = [];
+    deleteArmed = null;
+    deleteBtn.textContent = 'Supprimer ce sponsor';
+    deleteBtn.classList.remove('armed');
+    overlay.classList.remove('open');
+    editingId = null;
+  }
+
+  document.getElementById('newBtn').addEventListener('click', () => openModal(null));
+  document.getElementById('modalCloseBtn').addEventListener('click', closeModal);
+  document.getElementById('cancelBtn').addEventListener('click', closeModal);
+  overlay.addEventListener('click', e => { if(e.target === overlay) closeModal(); });
+  document.addEventListener('keydown', e => { if(e.key === 'Escape' && overlay.classList.contains('open')) closeModal(); });
+
+  document.getElementById('saveBtn').addEventListener('click', () => {
+    const name = document.getElementById('f_name').value.trim();
+    if(!name){
+      document.getElementById('f_name').focus();
+      document.getElementById('f_name').style.borderColor = 'var(--red)';
+      return;
+    }
+
+    const data = {
+      name,
+      type: document.getElementById('f_type').value.trim(),
+      rep: document.getElementById('f_rep').value.trim(),
+      email: document.getElementById('f_email').value.trim(),
+      phone: document.getElementById('f_phone').value.trim(),
+      date: document.getElementById('f_date').value,
+      guests: document.getElementById('f_guests').value,
+      acompte: document.getElementById('f_acompte').value.trim(),
+      notes: document.getElementById('f_notes').value.trim(),
+      contactLog: document.getElementById('f_contactlog').value.trim(),
+      postNote: document.getElementById('f_postnote').value.trim(),
+      attachments: currentAttachments,
+    };
+
+    if(editingId){
+      const r = reservations.find(x => x.id === editingId);
+      if(r.status !== currentStatus){
+        r.history = r.history || [];
+        const oldLabel = COLUMNS.find(c=>c.key===r.status)?.label || r.status;
+        const newLabel = COLUMNS.find(c=>c.key===currentStatus)?.label || currentStatus;
+        r.history.push(`${nowStr()} — ${oldLabel} → ${newLabel}`);
+      }
+      Object.assign(r, data, {status: currentStatus});
+    }else{
+      reservations.push(Object.assign({
+        id: uid(),
+        status: currentStatus,
+        createdAt: Date.now(),
+        history: [`${nowStr()} — Créée (${COLUMNS.find(c=>c.key===currentStatus)?.label})`]
+      }, data));
+    }
+
+    const saved = reservations.find(x => x.id === (editingId || reservations[reservations.length-1].id));
+    render();
+    removeFiles(removedFiles);
+    savingModal = true;
+    closeModal();
+    persist(saved);
+  });
+
+  let deleteArmed = null;
+  deleteBtn.addEventListener('click', () => {
+    if(!editingId) return;
+    if(deleteArmed !== editingId){
+      deleteArmed = editingId;
+      deleteBtn.textContent = 'Confirmer la suppression';
+      deleteBtn.classList.add('armed');
+      return;
+    }
+    const id = editingId;
+    const rec = reservations.find(x => x.id === id);
+    reservations = reservations.filter(x => x.id !== id);
+    render();
+    const files = (rec && rec.attachments || []).concat(addedFiles);
+    savingModal = true;
+    closeModal();
+    removeDoc(id, files);
+  });
+
+  // ---------- SEARCH ----------
+  document.getElementById('searchInput').addEventListener('input', e => {
+    searchTerm = e.target.value;
+    render();
+  });
+
+  // ---------- VIEW TOGGLE ----------
+  document.getElementById('viewToggle').addEventListener('click', e => {
+    const btn = e.target.closest('.view-btn');
+    if(!btn) return;
+    document.querySelectorAll('.view-btn').forEach(b => b.classList.toggle('active', b === btn));
+    const view = btn.dataset.view;
+    document.getElementById('board').style.display = view === 'board' ? '' : 'none';
+    document.getElementById('contactsWrap').style.display = view === 'contacts' ? '' : 'none';
+  });
+
+  // ---------- EXPORT / IMPORT ----------
+  document.getElementById('exportBtn').addEventListener('click', () => {
+    const blob = new Blob([JSON.stringify(reservations, null, 2)], {type:'application/json'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'amts_sponsors_' + new Date().toLocaleDateString('sv-SE') + '.json';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+
+  document.getElementById('importBtn').addEventListener('click', () => {
+    document.getElementById('importFile').click();
+  });
+  document.getElementById('importFile').addEventListener('change', e => {
+    const file = e.target.files[0];
+    e.target.value = '';
+    if(!file) return;
+    const reader = new FileReader();
+    reader.onload = async evt => {
+      let data;
+      try{
+        data = JSON.parse(evt.target.result);
+        if(!Array.isArray(data)) throw new Error('format');
+      }catch(err){ toast("Ce fichier n'est pas un export valide."); return; }
+      let dropped = 0, n = 0;
+      for(const raw of data){
+        if(!raw || typeof raw !== 'object' || !raw.name) continue;
+        const r = clean(raw);
+        r.id = String(r.id || uid()).replace(/[^A-Za-z0-9_-]/g, '-');
+        const before = (r.attachments || []).length;
+        r.attachments = (r.attachments || []).filter(a => /^[a-f0-9]{24}$/.test(a.id || '') && !a.dataUrl);
+        dropped += before - r.attachments.length;
+        if(!COLUMNS.some(c => c.key === r.status)) r.status = 'information';
+        await persist(r); n++;
+      }
+      toast(n + ' sponsor(s) importé(s)' + (dropped ? ' · ' + dropped + ' pièce(s) jointe(s) à rajouter à la main' : '') + '.');
+    };
+    reader.readAsText(file);
+  });
+
+  render();
+  connect();
+})();
+</script>
+</body>
+</html>
