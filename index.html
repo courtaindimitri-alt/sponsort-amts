@@ -662,35 +662,7 @@
   </div>
 </div>
 
-<div class="overlay open" id="loginOverlay">
-  <form class="modal login" id="loginForm" autocomplete="off">
-    <div class="modal-head"><h2>Sponsors AmtS</h2></div>
-    <div class="modal-body">
-      <div class="field">
-        <label for="loginPw">Code équipe</label>
-        <input type="password" id="loginPw" required minlength="12" autocomplete="off">
-        <div class="helptext">Le code commun de l'équipe. Le plus simple : ouvrir le lien d'invitation reçu, l'appli se règle toute seule.</div>
-      </div>
-      <div class="field" id="fbField">
-        <label for="loginUrl">Adresse Firebase</label>
-        <input type="url" id="loginUrl" placeholder="https://xxxx-default-rtdb.europe-west1.firebasedatabase.app">
-      </div>
-      <div class="loc-warn" id="loginErr"></div>
-    </div>
-    <div class="modal-foot"><button class="btn btn-primary" type="submit" id="loginBtn" style="margin-left:auto">Se connecter</button></div>
-  </form>
-</div>
-<div class="overlay" id="setOverlay">
-  <div class="modal login">
-    <div class="modal-head"><h2>Réglages</h2><button class="modal-close" id="setClose" type="button">&times;</button></div>
-    <div class="modal-body">
-      <p class="helptext" style="font-size:13px;margin:0">Envoie ce lien aux personnes de l'équipe : en l'ouvrant, leur appareil est réglé en un clic. Il contient le code équipe, ne le partage pas ailleurs.</p>
-      <input type="text" id="inviteLink" readonly>
-      <button class="btn btn-primary" type="button" id="copyInvite">Copier le lien d'invitation</button>
-      <button class="btn btn-ghost" type="button" id="forgetBtn">Déconnecter cet appareil</button>
-    </div>
-  </div>
-</div>
+
 <div class="toast" id="toast" role="status"></div>
 <script>
 (function(){
@@ -742,16 +714,14 @@
 
   // ---------- DONNÉES PARTAGÉES (Firebase Realtime Database) ----------
   // Adresse de ta base Firebase : colle-la ici pour que personne n'ait à la saisir.
-  const FIREBASE_URL = '';
+  const FIREBASE_URL = 'https://sponsors-amts-default-rtdb.europe-west1.firebasedatabase.app';
+  const TEAM_CODE = 'amts';
   const MAX_FILE = 5 * 1024 * 1024;
   const POLL_MS = 5000;
-  const CFG_KEY = 'amts_sponsors_cfg';
   let cfg = null, canWrite = true, pendingRender = false, loggedIn = false, pollTimer = null, pending = 0;
   const chains = {};
   const syncEl = document.getElementById('sync');
   const toastEl = document.getElementById('toast');
-  const loginOverlay = document.getElementById('loginOverlay');
-  const loginErr = document.getElementById('loginErr');
   let toastTimer = null;
   function toast(msg){
     toastEl.textContent = msg; toastEl.classList.add('show');
@@ -759,16 +729,7 @@
   }
   function setSync(msg, cls){
     syncEl.textContent = msg; syncEl.className = 'sync ' + (cls || '');
-    if(loggedIn){
-      const b = document.createElement('button'); b.type = 'button'; b.textContent = 'Réglages';
-      b.addEventListener('click', openSettings); syncEl.appendChild(b);
-    }
   }
-  function readCfg(){ try{ return JSON.parse(localStorage.getItem(CFG_KEY)) || null; }catch(e){ return null; } }
-  function writeCfg(c){ try{ if(c) localStorage.setItem(CFG_KEY, JSON.stringify(c)); else localStorage.removeItem(CFG_KEY); }catch(e){} }
-  function normUrl(u){ return String(u || '').trim().replace(/\/+$/, ''); }
-  function validUrl(u){ return /^https:\/\/[a-z0-9-]+(\.[a-z0-9-]+)*\.(firebaseio\.com|firebasedatabase\.app)$/i.test(u); }
-  function validCode(c){ return /^[A-Za-z0-9_-]{12,64}$/.test(c); }
   function base(){ return cfg.url + '/sponsors/' + cfg.code; }
   async function fb(path, method, body){
     let res;
@@ -818,66 +779,14 @@
     clearInterval(pollTimer);
     pollTimer = setInterval(() => { if(!document.hidden) refresh(); }, POLL_MS);
   }
-  function showLogin(msg){
-    loggedIn = false; clearInterval(pollTimer);
-    document.getElementById('fbField').style.display = FIREBASE_URL ? 'none' : '';
-    loginOverlay.classList.add('open');
-    if(msg){ loginErr.textContent = msg; loginErr.style.display = 'block'; }
-    setTimeout(() => document.getElementById('loginPw').focus(), 50);
-  }
-  async function start(c){
-    cfg = c; loggedIn = true;
-    await refresh(true);
-    writeCfg(cfg);
-    loginOverlay.classList.remove('open');
+  // adresse et emplacement des données fixés dans le fichier : rien à saisir
+  async function connect(){
+    cfg = {url: FIREBASE_URL, code: TEAM_CODE};
+    loggedIn = true;
+    try{ await refresh(true); }catch(e){}
     startPolling();
   }
-  document.getElementById('loginForm').addEventListener('submit', async e => {
-    e.preventDefault();
-    const btn = document.getElementById('loginBtn');
-    const c = {code: document.getElementById('loginPw').value.trim(), url: normUrl(FIREBASE_URL || document.getElementById('loginUrl').value)};
-    loginErr.style.display = 'none';
-    if(!validCode(c.code)){ loginErr.textContent = 'Le code équipe doit faire au moins 12 caractères (lettres, chiffres, - ou _).'; loginErr.style.display = 'block'; return; }
-    if(!validUrl(c.url)){ loginErr.textContent = "L'adresse Firebase doit ressembler à https://xxxx-default-rtdb.europe-west1.firebasedatabase.app"; loginErr.style.display = 'block'; return; }
-    btn.disabled = true;
-    try{ await start(c); document.getElementById('loginPw').value = ''; }
-    catch(err){ loggedIn = false; loginErr.textContent = failMsg(err); loginErr.style.display = 'block'; }
-    btn.disabled = false;
-  });
-  function inviteUrl(){
-    const p = new URLSearchParams({c: cfg.code});
-    if(!FIREBASE_URL) p.set('db', cfg.url);
-    return location.origin + location.pathname + '#' + p.toString();
-  }
-  function openSettings(){
-    document.getElementById('inviteLink').value = inviteUrl();
-    document.getElementById('setOverlay').classList.add('open');
-  }
-  document.getElementById('setClose').addEventListener('click', () => document.getElementById('setOverlay').classList.remove('open'));
-  document.getElementById('copyInvite').addEventListener('click', async () => {
-    const inp = document.getElementById('inviteLink');
-    try{ await navigator.clipboard.writeText(inp.value); toast('Lien copié.'); }
-    catch(e){ inp.select(); toast('Sélectionne le lien et copie-le.'); }
-  });
-  document.getElementById('forgetBtn').addEventListener('click', () => {
-    writeCfg(null); cfg = null; reservations = []; render();
-    document.getElementById('setOverlay').classList.remove('open');
-    setSync('Appareil déconnecté.'); showLogin();
-  });
   document.addEventListener('visibilitychange', () => { if(!document.hidden) refresh(); });
-  async function connect(){
-    // lien d'invitation : #c=CODE&db=URL
-    let c = readCfg();
-    if(location.hash.length > 1){
-      const p = new URLSearchParams(location.hash.slice(1));
-      if(p.get('c')) c = {code: p.get('c'), url: normUrl(FIREBASE_URL || p.get('db'))};
-      history.replaceState(null, '', location.pathname + location.search);
-    }
-    if(FIREBASE_URL && c) c.url = normUrl(FIREBASE_URL);
-    if(!c || !validCode(c.code) || !validUrl(c.url)){ setSync('Pas encore connecté.'); showLogin(); return; }
-    try{ await start(c); }
-    catch(e){ loggedIn = false; showLogin(failMsg(e)); }
-  }
 
   function seed(){
     return [];
